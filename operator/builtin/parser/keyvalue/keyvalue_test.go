@@ -161,6 +161,31 @@ func TestKVParser(t *testing.T) {
 			false,
 		},
 		{
+			"quoted-delimiter",
+			map[string]interface{}{
+				"testfield": `msg="a=b c=d" next=ok`,
+			},
+			map[string]interface{}{
+				"testparsed": map[string]interface{}{
+					"msg":  "a=b c=d",
+					"next": "ok",
+				},
+			},
+			"=",
+			false,
+		},
+		{
+			"quoted-double-delimiter",
+			map[string]interface{}{
+				"testfield": `token=="abc=="`,
+			},
+			map[string]interface{}{
+				"testparsed": map[string]interface{}{"token": "abc=="},
+			},
+			"==",
+			false,
+		},
+		{
 			"user-agent",
 			map[string]interface{}{
 				"testfield": `requestClientApplication="Mozilla/5.0 (Windows NT 6.1; WOW64; rv:40.0) Gecko/20100101 Firefox/40.0"`,
@@ -330,6 +355,15 @@ func TestKVParser(t *testing.T) {
 			},
 			map[string]interface{}{},
 			"/",
+			true,
+		},
+		{
+			"delimiter-between-quoted-values",
+			map[string]interface{}{
+				"testfield": `test="text"="abc"`,
+			},
+			map[string]interface{}{},
+			"=",
 			true,
 		},
 		{

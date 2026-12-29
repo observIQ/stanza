@@ -82,15 +82,16 @@ func (kv *KVParser) parser(input string, delimiter string) (map[string]interface
 
 	var err error
 	for _, raw := range splitStringByWhitespace(input) {
-		m := strings.Split(raw, delimiter)
-		if len(m) != 2 {
-			e := fmt.Errorf("expected '%s' to split by '%s' into two items, got %d", raw, delimiter, len(m))
+		key, value, found := strings.Cut(raw, delimiter)
+		quoted := len(value) >= 2 && value[0] == '"' && strings.IndexByte(value[1:], '"') == len(value)-2
+		if !found || (!quoted && strings.Contains(value, delimiter)) {
+			e := fmt.Errorf("expected '%s' to split by '%s' into two items, got %d", raw, delimiter, strings.Count(raw, delimiter)+1)
 			err = multierror.Append(err, e)
 			continue
 		}
 
-		key := cleanString(m[0])
-		value := cleanString(m[1])
+		key = cleanString(key)
+		value = cleanString(value)
 
 		// TODO: Check if key already exists and fail if so?
 		parsed[key] = value
