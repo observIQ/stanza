@@ -2,6 +2,8 @@
 
 The `key_value_parser` operator parses the string-type field selected by `parse_from` into key value pairs. All values are of type string.
 
+Double-quoted values can contain spaces and the configured delimiter. For example, `msg="a=b c=d" next=ok` produces `msg` with the value `a=b c=d` and `next` with the value `ok`.
+
 ### Configuration Fields
 
 | Field         | Default             | Description                                                                                                                                                                                                                              |
